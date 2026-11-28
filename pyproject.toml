@@ -7,7 +7,8 @@ name = "darwin-merger"
 version = "0.1.0"
 description = "Business-free engine that merges cleaned DataFrames into one trustworthy dataset with confidence and audit report"
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.10"
 dependencies = [
     "pandas>=2.0",

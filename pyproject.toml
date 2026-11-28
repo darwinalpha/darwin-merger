@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "darwin-merger"
-version = "0.1.1"
+version = "0.1.2"
 description = "Business-free engine that merges cleaned DataFrames into one trustworthy dataset with confidence and audit report"
 readme = "README.md"
 license = "MIT"

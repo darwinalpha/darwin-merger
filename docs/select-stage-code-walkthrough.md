@@ -147,7 +147,7 @@ A registered but absent date is `no_date` and is simply skipped. **Freshness is 
   - **trusted** sources are those whose `intra_status[field] != "inconsistent"`;
   - `_pick_value` sorts trusted candidates by `source_priority` (unknown sources last, stable) and returns the first non-null;
   - `consensus` is set when another trusted candidate equals the chosen value; `conflict` when another trusted candidate differs;
-  - if there is **no trusted candidate**, values from inconsistent sources are used as a last-resort fallback with a warning ("不丢数据" principle);
+  - if there is **no trusted candidate**, values from inconsistent sources are used as a last-resort fallback with a warning (the "do not drop data" principle);
   - equality uses `darwin_fetch.utils.values.values_equal`: missing values match; numbers are equal when `abs(a-b) <= 0.01` (A-share tick size) **or** relative difference `<= 1e-4`; strings/bools/dates compare strictly. The tick size is a business constant and must not enter the generic library.
 - Conflict policy: `take_priority` (silent), `take_priority_and_flag` (default; keep value + warning + `conflicts` stats), `null_if_conflict` (blank both chosen value and chosen source).
 - Statistics: `field_source_usage[field][source] = rows`, `conflicts[field] = {count, sources, strategy}`, `consensus[field] = rows`, plus warnings.
